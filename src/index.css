@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f8;
+  --line: #e2e7f0;
+  --line-strong: #cbd4e3;
+  --ink: #131c2e;
+  --ink-secondary: #4e5d78;
+  --ink-muted: #7b89a2;
+  --accent: #1d356b;
+  --accent-soft: #e8effa;
+  --arterial: #c23b4b;
+  --venous: #2c5da3;
+}
+
+.dark {
+  --bg: #0a0f1a;
+  --surface: #111827;
+  --surface-subtle: #172033;
+  --line: #232f47;
+  --line-strong: #344566;
+  --ink: #eef2f8;
+  --ink-secondary: #a5b3cb;
+  --ink-muted: #70819e;
+  --accent: #7da2e8;
+  --accent-soft: #1a2946;
+  --arterial: #ea6c7a;
+  --venous: #6a9be3;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+}
+
+.font-mono-num {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom minimal medical range slider */
+input[type="range"].physio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].physio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2.5px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  transition: transform 140ms ease;
+}
+
+input[type="range"].physio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].physio-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2.5px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+}
